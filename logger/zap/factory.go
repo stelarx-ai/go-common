@@ -18,7 +18,7 @@ func NewZapLoggerCreator(cfg zap.Config, options ...zap.Option) (logger.Creator,
 	}
 
 	return func(name string) logger.Logger {
-		l := provider.Named(name)
-		return NewZapLogger(l)
+		// Log uses value receivers, so each field chain starts from this empty entry.
+		return Log{provider: provider.Named(name)}
 	}, nil
 }
